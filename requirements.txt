@@ -1,0 +1,39 @@
+# ScamKnight dependencies (Python 3.11)
+# Pinned to versions with good Windows/CPU wheel support.
+
+# --- Core data / ML ---
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+joblib==1.4.2
+matplotlib==3.9.2          # confusion-matrix PNGs for the report
+
+# --- Deep learning: DistilBERT ---
+# Training happens on Google Colab (see notebooks/) which installs its own
+# `datasets`/`accelerate`. Locally we only need torch + transformers to RUN
+# (infer with) the fine-tuned model, so those two training-only libs are left
+# out here on purpose -- they pull a pyarrow that conflicts with NumPy 1.x.
+torch==2.3.1
+transformers==4.44.2
+
+# --- NLP: organisation / brand detection ---
+spacy==3.7.5
+# After install:  python -m spacy download en_core_web_sm
+
+# --- Spelling & writing-quality check ---
+pyspellchecker==0.8.1
+
+# --- Backend API ---
+fastapi==0.112.2
+uvicorn==0.30.6
+pydantic==2.8.2
+
+# --- Demo UI ---
+streamlit==1.37.1
+
+# --- Link safety (Google Safe Browsing) + config ---
+requests==2.32.3
+python-dotenv==1.0.1
+
+# --- Tests ---
+pytest==8.3.2

@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Secrets - never commit the real .env (only .env.example is committed)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large / regenerable artifacts
+models/distilbert/        # fine-tuned model folder (downloaded from Colab)
+data/raw/                 # downloaded datasets (regenerable)
+data/processed/           # train/val/test splits (regenerable)
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
