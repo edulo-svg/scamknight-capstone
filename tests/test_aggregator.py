@@ -9,11 +9,12 @@ HARD requirements (must always hold):
   - clearly multi-signal scams score at least Medium
   - no input crashes the engine
 
-DOCUMENTED known misses: S4 ("give your OTP") and S6 ("won a free iPhone")
-currently land Low under the pure weighted average (only 2-3 weak signals fire).
-These are reported honestly, not tuned around -- see the Step 6 notes / the
-Step 11 weight-sensitivity analysis. test_scam_detection_rate encodes the
-current 4/6 so a regression below that fails the suite.
+S4 ("give your OTP") is now caught by the documented credential-share override
+(a legit bank never asks you to SHARE an OTP/TAC/PIN). S6 ("won a free iPhone",
+no URL, no brand) remains a DOCUMENTED residual miss under the pure weighted
+average -- reported honestly, revisited in the Step 11 weight-sensitivity
+analysis. The override is precise: a legit "never share your OTP" reminder must
+still score Low (test_legit_otp_reminder_not_flagged).
 """
 
 from engine import config
@@ -43,8 +44,9 @@ def test_all_genuine_messages_are_low():
 
 
 def test_strong_scams_at_least_medium():
-    # S1, S2, S3, S5 trigger multiple signals and must clear Medium.
-    for idx in (0, 1, 2, 4):
+    # S1-S5 must clear Medium (S4 via the credential-share override). S6 is the
+    # documented residual miss and is intentionally excluded.
+    for idx in (0, 1, 2, 3, 4):
         r = assess_message(SCAMS[idx])
         assert r["risk_score"] >= config.BAND_MEDIUM_MIN, (
             f"Scam S{idx+1} scored {r['risk_score']} (<Medium)"
@@ -53,7 +55,13 @@ def test_strong_scams_at_least_medium():
 
 def test_scam_detection_rate_not_regressed():
     hits = sum(assess_message(m)["risk_level"] != "Low" for m in SCAMS)
-    assert hits >= 4, f"Scam detection regressed to {hits}/6"
+    assert hits >= 5, f"Scam detection regressed to {hits}/6"
+
+
+def test_legit_otp_reminder_not_flagged():
+    # The override must NOT fire on a genuine "never share your OTP" reminder.
+    r = assess_message("Maybank: For your security, never share your OTP or TAC with anyone.")
+    assert r["risk_level"] == "Low"
 
 
 def test_edge_cases_never_crash():

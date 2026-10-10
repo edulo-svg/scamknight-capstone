@@ -58,10 +58,17 @@ def assess_message(text: str) -> dict:
     risk_score = sum(breakdown[name] * config.WEIGHTS[name] for name in CHECKS) / 100
     risk_score = int(round(risk_score))
 
-    # 3) Documented override: a confirmed-dangerous link is hard evidence.
-    link_res = results["suspicious_link"]
-    if "dangerous" in link_res["reason"].lower():
+    # 3) Documented overrides (hard evidence the weighted average under-weights).
+    #    (a) A confirmed-dangerous link -> at least High (from the proposal).
+    if "dangerous" in results["suspicious_link"]["reason"].lower():
         risk_score = max(risk_score, config.BAND_HIGH_MIN)
+    #    (b) A request to SHARE your OTP/TAC/PIN -> at least Medium. A legitimate
+    #        bank NEVER asks you to share these, so this single tell warrants a
+    #        warning even when few other signals fire. The money check already
+    #        excluded "never share your OTP" reminders, so genuine security
+    #        messages are not caught here.
+    if results["money_request"].get("otp_share"):
+        risk_score = max(risk_score, config.BAND_MEDIUM_MIN)
 
     risk_score = max(0, min(100, risk_score))
 

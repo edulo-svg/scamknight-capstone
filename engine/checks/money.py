@@ -38,9 +38,18 @@ def check(text: str) -> dict:
     score = 0
     reasons = []
 
-    if _any(lowered, config.MONEY_OTP_TERMS):
+    otp_present = _any(lowered, config.MONEY_OTP_TERMS)
+    if otp_present:
         score += OTP_POINTS
         reasons.append("Asks for your OTP/TAC/PIN")
+
+    # Precise "asks you to SHARE an OTP" signal, used by the aggregator's
+    # credential-share override. Excludes legit "never share your OTP" warnings.
+    otp_share = (
+        otp_present
+        and any(v in lowered for v in config.MONEY_SOLICIT_VERBS)
+        and not any(neg in lowered for neg in config.MONEY_OTP_NEGATIONS)
+    )
 
     if _any(lowered, config.MONEY_TRANSFER_TERMS) or _ACCOUNT_RE.search(text or ""):
         score += TRANSFER_POINTS
@@ -57,4 +66,4 @@ def check(text: str) -> dict:
     score = int(min(score, 100))
     # Surface the single strongest reason to the user (OTP first by ordering).
     reason = reasons[0] if reasons else ""
-    return {"score": score, "reason": reason}
+    return {"score": score, "reason": reason, "otp_share": otp_share}

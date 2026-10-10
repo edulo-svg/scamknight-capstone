@@ -121,6 +121,19 @@ MONEY_SECRECY_TERMS = [
     "do not share this", "jangan beritahu", "keep this confidential",
     "keep it secret",
 ]
+# For the credential-share override: a message is flagged when it ASKS you to
+# hand over an OTP/TAC/PIN (solicit verb + OTP term) and is NOT a legitimate
+# "never share your OTP" warning (negation guard). This precision is what keeps
+# genuine bank security reminders from being falsely flagged.
+MONEY_SOLICIT_VERBS = [
+    "give your", "give us", "share your", "provide your", "send your",
+    "send us", "key in", "enter your", "confirm your", "verify your",
+    "masukkan", "tell us", "reply with",
+]
+MONEY_OTP_NEGATIONS = [
+    "never share", "do not share", "don't share", "dont share", "never give",
+    "do not give", "jangan kongsi", "jgn kongsi", "never disclose",
+]
 
 # --- Suspicious link ---
 # Link shorteners hide the true destination -> risky by default.

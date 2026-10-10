@@ -21,3 +21,12 @@ def test_quiet_on_casual_message():
 def test_malay_terms_fire():
     r = money.check("Sila bayar yuran dan pindahkan wang ke akaun ini")
     assert r["score"] > 0
+
+
+def test_otp_share_flag_set_when_asked_to_share():
+    assert money.check("Please give your OTP to unlock")["otp_share"] is True
+
+
+def test_otp_share_flag_not_set_on_security_reminder():
+    # "never share your OTP" is a legit warning, not a request.
+    assert money.check("Never share your OTP with anyone")["otp_share"] is False

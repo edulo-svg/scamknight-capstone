@@ -32,6 +32,14 @@ A **weighted scoring engine** combines them (weights sum to 100: urgency 22,
 impersonation 22, money 22, link 22, spelling 12) into the final score and band.
 All tunables live in `engine/config.py`.
 
+Two **documented overrides** handle hard evidence the weighted average alone
+under-weights (both explainable, both deliberately narrow):
+- a link **confirmed dangerous** (Safe Browsing or the offline blocklist) → at
+  least **High**;
+- a message that asks you to **share your OTP/TAC/PIN** → at least **Medium**
+  (a legitimate bank never asks this). This fires only on a *request* to share,
+  so genuine "never share your OTP" security reminders are **not** flagged.
+
 **Public contract** — both the API and the demo call the same function:
 
 ```python
