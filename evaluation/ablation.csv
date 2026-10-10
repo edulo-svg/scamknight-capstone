@@ -1,0 +1,13 @@
+set,config,f1_medium
+LOCAL (Malaysian),full_core,0.8
+LOCAL (Malaysian),minus_urgency,0.5
+LOCAL (Malaysian),minus_impersonation,0.0
+LOCAL (Malaysian),minus_money_request,0.8
+LOCAL (Malaysian),minus_suspicious_link,0.5
+LOCAL (Malaysian),minus_spelling,0.8
+UCI-test (subsample 300),full_core,0.0513
+UCI-test (subsample 300),minus_urgency,0.0
+UCI-test (subsample 300),minus_impersonation,0.0
+UCI-test (subsample 300),minus_money_request,0.0
+UCI-test (subsample 300),minus_suspicious_link,0.0526
+UCI-test (subsample 300),minus_spelling,0.0526

@@ -1,0 +1,11 @@
+set,check,fire_scam,fire_genuine
+LOCAL (Malaysian),urgency,1.0,1.0
+LOCAL (Malaysian),impersonation,0.667,1.0
+LOCAL (Malaysian),money_request,0.833,0.0
+LOCAL (Malaysian),suspicious_link,0.5,0.25
+LOCAL (Malaysian),spelling,0.833,0.75
+UCI-test (subsample 300),urgency,1.0,0.707
+UCI-test (subsample 300),impersonation,0.514,0.087
+UCI-test (subsample 300),money_request,0.676,0.03
+UCI-test (subsample 300),suspicious_link,0.216,0.068
+UCI-test (subsample 300),spelling,0.811,0.555

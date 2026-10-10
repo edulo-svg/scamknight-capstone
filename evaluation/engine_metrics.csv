@@ -1,0 +1,5 @@
+set,threshold,accuracy,precision,recall,f1,confusion
+LOCAL (Malaysian),medium,0.9,1.0,0.8333,0.9091,"[[4, 0], [1, 5]]"
+LOCAL (Malaysian),high,0.6,1.0,0.3333,0.5,"[[4, 0], [4, 2]]"
+UCI-test (subsample 300),medium,0.8767,0.5,0.027,0.0513,"[[262, 1], [36, 1]]"
+UCI-test (subsample 300),high,0.8767,0.0,0.0,0.0,"[[263, 0], [37, 0]]"

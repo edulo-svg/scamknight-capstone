@@ -103,7 +103,14 @@ uvicorn api.main:app --reload
 streamlit run app/streamlit_app.py
 # Tests
 pytest -q
+# Evaluation for the report (Step 11)
+python -m evaluation.evaluate
+python -m evaluation.weight_sensitivity
+python -m evaluation.model_stats
+python -m evaluation.compare_models
 ```
+
+See `evaluation/README.md` for what each script produces.
 
 ### DistilBERT (optional, trained on Colab)
 

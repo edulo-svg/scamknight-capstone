@@ -1,0 +1,6 @@
+scheme,recall,false_positives,scams_flagged
+proposal (22/22/22/22/12),0.667,0,4/6
+equal (20 each),0.667,0,4/6
+money-heavy (15/20/35/20/10),0.667,0,4/6
+impersonation-heavy (18/34/18/20/10),0.667,1,4/6
+spelling-zero (25/25/25/25/0),0.667,0,4/6
