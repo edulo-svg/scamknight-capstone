@@ -105,6 +105,22 @@ streamlit run app/streamlit_app.py
 pytest -q
 ```
 
+### DistilBERT (optional, trained on Colab)
+
+The main model is fine-tuned on a **free Google Colab GPU** (CPU training takes
+~2 hours; Colab ~1-2 minutes). Notebook: `notebooks/distilbert_finetune.ipynb`.
+
+1. Open the notebook in Colab, set Runtime → GPU.
+2. Upload `data/processed/{train,val,test}.csv` and
+   `data/local_samples/local_sample.csv` when prompted.
+3. Run all cells. It prints metrics on validation, UCI-test, and the local
+   sample, then downloads `distilbert.zip`.
+4. Unzip it into `models/distilbert/` in this repo.
+
+`engine/model_provider.py` then **auto-prefers** DistilBERT over the baseline —
+the API, the demo, and the urgency check all switch with no code change. Re-run
+`pytest` and the evaluation scripts to compare baseline vs DistilBERT.
+
 ## Privacy
 
 Message contents are **not logged or stored** by default. DistilBERT training is
