@@ -1,0 +1,4 @@
+# Normalise line endings; keeps CRLF/LF warnings quiet on Windows.
+* text=auto
+*.png binary
+*.joblib binary

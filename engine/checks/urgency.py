@@ -15,8 +15,8 @@ from engine import config
 from engine import model_provider
 
 # Each distinct pressure phrase found adds this much (keyword component).
-POINTS_PER_PHRASE = 30
-MAX_KEYWORD_SCORE = 90
+POINTS_PER_PHRASE = 40
+MAX_KEYWORD_SCORE = 100
 
 # How much the two components count when a model score is available.
 KEYWORD_WEIGHT = 0.6
@@ -32,7 +32,11 @@ def check(text: str) -> dict:
     prob = model_provider.scam_probability(text)  # None if no model
     if prob is not None:
         model_score = prob * 100
-        score = KEYWORD_WEIGHT * keyword_score + MODEL_WEIGHT * model_score
+        blended = KEYWORD_WEIGHT * keyword_score + MODEL_WEIGHT * model_score
+        # The model may only RAISE urgency, never suppress explicit pressure
+        # phrases. Our baseline is trained on UK SMS and is blind to local
+        # scams, so a low model score must not cancel real keyword evidence.
+        score = max(keyword_score, blended)
     else:
         score = keyword_score
 

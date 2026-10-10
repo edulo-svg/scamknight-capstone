@@ -67,6 +67,11 @@ URGENCY_PHRASES = [
     "suspended", "last warning", "final notice", "last chance", "expires",
     "expire", "verify now", "confirm now", "update now", "do it now",
     "limited time", "hurry", "don't delay", "do not delay", "failure to",
+    # Threat / fear pressure (coercion is a pressure tactic -- classic "Macau
+    # scam": claim a crime, threaten consequences, demand you act now).
+    "money laundering", "under investigation", "arrest", "legal action",
+    "court case", "your account is involved", "blacklisted", "prosecution",
+    "police report", "you are linked to",
     # Malay
     "segera", "dengan segera", "dalam masa 24 jam", "sekarang juga",
     "akaun anda akan", "tamat tempoh",
@@ -116,6 +121,32 @@ MONEY_SECRECY_TERMS = [
     "do not share this", "jangan beritahu", "keep this confidential",
     "keep it secret",
 ]
+
+# --- Suspicious link ---
+# Link shorteners hide the true destination -> risky by default.
+LINK_SHORTENERS = [
+    "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly",
+    "rebrand.ly", "cutt.ly", "rb.gy", "tiny.cc", "shorturl.at", "s.id",
+]
+# TLDs disproportionately used by scams / cheap throwaway domains.
+SUSPICIOUS_TLDS = [
+    ".xyz", ".top", ".info", ".click", ".link", ".online", ".site", ".buzz",
+    ".tk", ".ml", ".ga", ".cf", ".gq", ".work", ".zip", ".win", ".country",
+]
+# Official domains, used to spot look-alikes (a domain that NAMES a brand but
+# is not its real domain, e.g. "lhdn-refund.xyz" vs "lhdn.gov.my").
+OFFICIAL_DOMAINS = [
+    "maybank.com.my", "maybank2u.com.my", "cimb.com.my", "cimbclicks.com.my",
+    "pbebank.com", "rhbgroup.com", "hlb.com.my", "lhdn.gov.my", "hasil.gov.my",
+    "jpj.gov.my", "rmp.gov.my", "pos.com.my", "shopee.com.my", "lazada.com.my",
+    "tnb.com.my", "touchngo.com.my", "grab.com",
+]
+# Offline fallback blocklist (used when there is no Safe Browsing key or the
+# API call fails). A match here is treated as CONFIRMED dangerous.
+KNOWN_BAD_DOMAINS = [
+    "poslaju-my.top", "lhdn-refund.xyz",
+]
+SAFE_BROWSING_TIMEOUT = 4  # seconds; never let the API hang the request
 
 # --- Spelling & writing quality ---
 # Manglish / informal words to NEVER count as misspellings (fairness).

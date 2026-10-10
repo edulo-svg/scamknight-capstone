@@ -17,7 +17,7 @@ from functools import lru_cache
 
 from engine import config
 
-BRAND_PLUS_ACTION = 88   # claims a brand AND asks you to act -> strong
+BRAND_PLUS_ACTION = 90   # claims a brand AND asks you to act -> strong
 BRAND_ONLY = 55          # names a brand but no clear action -> moderate
 SPACY_ORG_BACKUP = 35    # only spaCy found an org (no brand-list hit)
 

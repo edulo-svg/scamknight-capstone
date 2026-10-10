@@ -22,8 +22,11 @@ TRANSFER_POINTS = 35
 PAYMENT_POINTS = 25
 SECRECY_POINTS = 20
 
-# A long digit run that looks like a card / account number (9-16 digits).
-_ACCOUNT_RE = re.compile(r"(?:\d[ \-]?){9,16}")
+# A CONTIGUOUS 10-16 digit run that looks like a card/account number.
+# Contiguous (no spaces/dashes) on purpose: it avoids matching formatted phone
+# numbers like "03-5891 4744", which were causing false positives on genuine
+# bank alerts ("...Not you? Call 03-5891 4744").
+_ACCOUNT_RE = re.compile(r"\b\d{10,16}\b")
 
 
 def _any(lowered: str, terms) -> bool:
