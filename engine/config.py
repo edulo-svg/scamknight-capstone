@@ -21,6 +21,9 @@ EVALUATION_DIR = ROOT / "evaluation"
 # --- Data ------------------------------------------------------------------
 RANDOM_SEED = 42  # fixed seed so splits are reproducible
 
+# Max characters accepted by the API (longer inputs are rejected, not truncated).
+API_MAX_INPUT_CHARS = 20000
+
 # Stratified split ratios (train / validation / test). Must sum to 1.0.
 TRAIN_RATIO = 0.70
 VAL_RATIO = 0.15
