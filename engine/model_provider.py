@@ -83,7 +83,10 @@ def scam_probability(text: str) -> Optional[float]:
     import torch
 
     tok, mdl = obj
-    inputs = tok(text, return_tensors="pt", truncation=True, padding=True, max_length=128)
+    # DistilBERT's forward() does not accept token_type_ids, but the tokenizer
+    # emits them by default -> disable so **inputs doesn't pass an extra arg.
+    inputs = tok(text, return_tensors="pt", truncation=True, padding=True,
+                 max_length=128, return_token_type_ids=False)
     with torch.no_grad():
         logits = mdl(**inputs).logits
     return float(torch.softmax(logits, dim=-1)[0, 1].item())
