@@ -8,10 +8,13 @@
 __pycache__/
 *.pyc
 
-# Large / regenerable artifacts
-models/distilbert/        # fine-tuned model folder (downloaded from Colab)
-data/raw/                 # downloaded datasets (regenerable)
-data/processed/           # train/val/test splits (regenerable)
+# Large / regenerable artifacts (inline comments are NOT valid in .gitignore)
+# fine-tuned model folder (downloaded from Colab)
+models/distilbert/
+# downloaded datasets (regenerable)
+data/raw/
+# train/val/test splits (regenerable)
+data/processed/
 
 # OS / editor cruft
 .DS_Store
